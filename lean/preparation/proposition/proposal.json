@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the bound $b(\\theta)=1/(1+\\sin(\\theta/2))$ sharp uniformly over finite families in the following sense? For every aperture $0\\le \\theta<\\pi$ and every efficiency $b(\\theta)<\\eta\\le 1$, does there exist a nonempty finite family of unit Bloch vectors whose measurement axes have minimum double-cone aperture exactly $\\theta$ and whose lossy measurements at common efficiency $\\eta$ fail to be $G$-jointly measurable when $G_y=\\{+,-\\}$ for every setting $y$?",
+      "id": "uniform-sharpness",
+      "lean_fragment": "  ∀ θ : ℝ, 0 ≤ θ → θ < Real.pi →\n    ∀ η : ℝ, 1 / (1 + Real.sin (θ / 2)) < η → η ≤ 1 →\n      ∃ (n : ℕ) (r : Fin n → Fin 3 → ℝ), 0 < n ∧\n        (∀ y, isUnit (r y)) ∧ hasAperture n r θ ∧ ¬ jointlyMeasurable n r η",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ be a finite number of settings and let $r_y\\in S^2\\subset\\mathbb{R}^3$ for $1\\le y\\le n$. The unoriented measurement axis at setting $y$ is $\\{\\pm r_y\\}$. Its family aperture is",
+      "id": "finite-unit-axes",
+      "lean_fragment": "  ∀ θ : ℝ, 0 ≤ θ → θ < Real.pi →\n    ∀ η : ℝ, 1 / (1 + Real.sin (θ / 2)) < η → η ≤ 1 →\n      ∃ (n : ℕ) (r : Fin n → Fin 3 → ℝ), 0 < n ∧\n        (∀ y, isUnit (r y)) ∧ hasAperture n r θ ∧ ¬ jointlyMeasurable n r η",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Theta(r)=2\\min_{m\\in S^2}\\max_{1\\le y\\le n}\\arccos |m\\cdot r_y|.$$\n\nThe minimum is attained. Every finite family has $\\Theta(r)<\\pi$, and $\\pi$ is a limiting aperture.",
+      "id": "minimum-aperture",
+      "lean_fragment": "  let isUnit := fun (v : Fin 3 → ℝ) => (∑ j : Fin 3, (v j) ^ 2) = 1\n  let axisAngle := fun (m r : Fin 3 → ℝ) =>\n    Real.arccos (abs (∑ j : Fin 3, m j * r j))\n  let hasAperture := fun (n : ℕ) (r : Fin n → Fin 3 → ℝ) (θ : ℝ) =>\n    ∃ m : Fin 3 → ℝ, isUnit m ∧\n      (∀ y : Fin n, axisAngle m (r y) ≤ θ / 2) ∧\n      (∀ u : Fin 3 → ℝ, isUnit u → ∃ y : Fin n, θ / 2 ≤ axisAngle u (r y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\sigma=(X,Y,Z)$ for the Pauli matrices and $I_2$ for the identity matrix. The effects at common efficiency $\\eta\\in[0,1]$ are\n\n$$B^\\eta_{\\pm\\mid y}=\\frac{\\eta}{2}\\bigl(I_2\\pm r_y\\cdot\\sigma\\bigr),\\qquad B^\\eta_{\\varnothing\\mid y}=(1-\\eta)I_2.$$",
+      "id": "lossy-pauli-effects",
+      "lean_fragment": "  let pauliCombination := fun (r : Fin 3 → ℝ) =>\n    (!![(r 2 : ℂ), (r 0 : ℂ) - (r 1 : ℂ) * Complex.I;\n        (r 0 : ℂ) + (r 1 : ℂ) * Complex.I, -(r 2 : ℂ)] : QubitMatrix)\n  let lossyEffect := fun (η : ℝ) (r : Fin 3 → ℝ) (b : Option Bool) =>\n    match b with\n    | none => (1 - η) • (1 : QubitMatrix)\n    | some sign =>\n      (η / 2) • ((1 : QubitMatrix) +\n        (if sign = true then pauliCombination r else -pauliCombination r))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\beta\\in\\{+,-\\}^n$ range over complete sign tuples, and let $b\\in\\{+,-,\\varnothing\\}$ range over the two conclusive outcomes and the no-click outcome. The family is $G$-jointly measurable exactly when there exist positive semidefinite complex two-by-two matrices $E_{\\beta,b\\mid y}$ and complex two-by-two matrices $W_\\beta$ satisfying the following identities and inequality for all free indices.",
+      "id": "deterministic-tuples",
+      "lean_fragment": "  let jointlyMeasurable := fun (n : ℕ) (r : Fin n → Fin 3 → ℝ) (η : ℝ) =>\n    ∃ (E : (Fin n → Bool) → Option Bool → Fin n → QubitMatrix)\n      (W : (Fin n → Bool) → QubitMatrix),\n      let starPart := fun (β : Fin n → Bool) (y : Fin n) => W β - E β none y\n      (∀ β b y, (E β b y).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\n\\sum_{\\beta,b} E_{\\beta,b\\mid y}&=I_2,&\n\\sum_b E_{\\beta,b\\mid y}&=W_\\beta,\\\\\n\\sum_\\beta E_{\\beta,b\\mid y}&=B^\\eta_{b\\mid y},&",
+      "id": "povm-and-marginals",
+      "lean_fragment": "  let jointlyMeasurable := fun (n : ℕ) (r : Fin n → Fin 3 → ℝ) (η : ℝ) =>\n    ∃ (E : (Fin n → Bool) → Option Bool → Fin n → QubitMatrix)\n      (W : (Fin n → Bool) → QubitMatrix),\n      let starPart := fun (β : Fin n → Bool) (y : Fin n) => W β - E β none y\n      (∀ β b y, (E β b y).PosSemidef) ∧\n      (∀ y, (∑ β : Fin n → Bool, ∑ b : Option Bool, E β b y) = 1) ∧\n      (∀ β y, (∑ b : Option Bool, E β b y) = W β) ∧\n      (∀ b y, (∑ β : Fin n → Bool, E β b y) = lossyEffect η (r y) b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_{\\beta,y}&=W_\\beta-E_{\\beta,\\varnothing\\mid y}\\succeq 0,\\\\\nE_{\\beta,s\\mid y}&=\\delta_{s,\\beta_y}\\,T_{\\beta,y}&& (s\\in\\{+,-\\}).",
+      "id": "starred-remainder",
+      "lean_fragment": "      let starPart := fun (β : Fin n → Bool) (y : Fin n) => W β - E β none y\n      (∀ β b y, (E β b y).PosSemidef) ∧\n      (∀ y, (∑ β : Fin n → Bool, ∑ b : Option Bool, E β b y) = 1) ∧\n      (∀ β y, (∑ b : Option Bool, E β b y) = W β) ∧\n      (∀ b y, (∑ β : Fin n → Bool, E β b y) = lossyEffect η (r y) b) ∧\n      (∀ β y, (starPart β y).PosSemidef) ∧\n      (∀ β y (s : Bool),\n        E β (some s) y = if s = β y then starPart β y else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97c42335f5b6ffaaa88e93864226642fec26ed51",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether every attainable aperture and every physical efficiency strictly above the bound admit a finite family of that exact aperture which fails generalized joint measurability when both conclusive outcomes are constrained at every setting.",
+      "credit": "Edwin Peter Lobo, Maria Balanzó-Juandó and Stefano Pironio proved the sufficient bound, reported numerical evidence for selected finite families and asked whether it is sharp at all apertures.",
+      "motivation": "Finite families of lossy qubit measurements obey a sufficient detection efficiency bound set by their smallest containing double cone. Its sharpness determines how much compatibility one can guarantee using the aperture alone.",
+      "statement": "Is the bound $b(\\theta)=1/(1+\\sin(\\theta/2))$ sharp uniformly over finite families in the following sense? For every aperture $0\\le \\theta<\\pi$ and every efficiency $b(\\theta)<\\eta\\le 1$, does there exist a nonempty finite family of unit Bloch vectors whose measurement axes have minimum double-cone aperture exactly $\\theta$ and whose lossy measurements at common efficiency $\\eta$ fail to be $G$-jointly measurable when $G_y=\\{+,-\\}$ for every setting $y$?",
+      "title": "Sharpness of the double-cone efficiency bound for lossy qubits"
+    },
+    "zh": {
+      "contribution": "命题询问，对于每个可实现的孔径和每个严格超过该界的物理探测效率，是否都能找到一个具有恰好该孔径的有限测量族，使它在每个设置均约束两个确证结果时不具备广义联合可测性。",
+      "credit": "Edwin Peter Lobo、Maria Balanzó-Juandó 和 Stefano Pironio 证明了充分界，给出了若干有限测量族的数值证据，并提出该界是否在所有孔径下均为锐利的问题。",
+      "motivation": "有损量子比特测量有限族的最小包围双锥给出了一个保证联合可测性的充分探测效率界。界的锐利性决定了仅凭这个孔径能保证多高的探测效率。",
+      "statement": "界 $b(\\theta)=1/(1+\\sin(\\theta/2))$ 对有限测量族是否具有如下意义下的一致锐利性？对每个孔径 $0\\le \\theta<\\pi$ 和每个探测效率 $b(\\theta)<\\eta\\le 1$，是否存在由单位布洛赫向量组成的非空有限族，其测量轴的最小双锥孔径恰为 $\\theta$，且在共同探测效率 $\\eta$ 下，当每个测量设置 $y$ 都取 $G_y=\\{+,-\\}$ 时，相应的有损测量族不满足 $G$-联合可测性？",
+      "title": "有损量子比特测量的双锥探测效率界的锐利性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222228-EC62-SharpnessOfTheLossyQubitDoubleConeBound",
+  "review_scope": {
+    "boundary_cases": "At aperture zero the strict efficiency condition has no instances. Every positive attainable aperture permits efficiency one. The limiting aperture pi can be approached by finite families.",
+    "correspondence": {
+      "conclusion": "For each admissible pair of aperture and efficiency, some finite family of that exact aperture fails the deterministic parent feasibility conditions. This gives the sharpness direction for the uniform bound at fixed aperture.",
+      "correspondence": "The universal parameters precede the finite witness. The aperture comparison is an attained minimum of a finite maximum. Negated existence of the parent gives the required failure of generalized joint measurability.",
+      "definitions": "The target combines the minimum double-cone aperture of Equation Twenty-One, the lossy qubit effects of Equations Thirteen, Eighteen and Nineteen, and the deterministic parent operators of Definition Two.",
+      "hypotheses": "The aperture ranges over attained values for nonempty finite families of unit axes. The common efficiency lies above the sufficient bound and is at most full detection. Both conclusive outcomes are constrained at every setting.",
+      "reviewer": "site-review-EQ8Kob60Iw31a5fsvK0UdatmjeXnkC44mxMbOF8V5BU",
+      "scope": "The claim concerns the all-settings conclusive-outcome case and the optimized cone axis. The authors prove sufficiency and report numerical evidence in that case. The first-setting-only bounds in case d have separate statements.",
+      "source_statement": "Case c of Section Four, subsection B, gives the sufficient bound in Equation Twenty and asks explicitly in its closing paragraph whether the bound is tight for all apertures."
+    },
+    "dependencies": "The target imports Mathlib for real trigonometry, finite sums and positive semidefinite matrices. The mathematical interpretation comes from Definition Two and Equations Thirteen and Eighteen through Twenty-One in the fixed source.",
+    "domains": "Aperture and efficiency are real. The family has positive finite size and unit vectors in three-dimensional real space. Parent effects are complex two-by-two matrices indexed by finite sets of guesses, outcomes and settings.",
+    "nonvacuity": "Every aperture strictly between zero and pi is attainable by continuity of the aperture along a path from a common axis to a sufficiently dense finite family. At those apertures the efficiency interval above the bound is nonempty.",
+    "preparer": "site-publication-97c42335f5b6ffaaa88e93864226642fec26ed51",
+    "reviewer": "site-review-EQ8Kob60Iw31a5fsvK0UdatmjeXnkC44mxMbOF8V5BU",
+    "source_sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a",
+    "target_digest": "e83f22c41bb6d73d8e88280be250fcb3760cc4534d405a43783cf256b47a5d24"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edwin Peter Lobo",
+      "Maria Balanzó-Juandó",
+      "Stefano Pironio"
+    ],
+    "locator": "Section Four, subsection B, case c, pages seven and eight, Equations Twenty and Twenty-One and the final paragraph of case c.",
+    "path": "README.md",
+    "prior_credit": "Edwin Peter Lobo, Maria Balanzó-Juandó and Stefano Pironio proved sufficiency of the efficiency bound and asked whether it is sharp at every aperture. They reported numerical evidence for finite families over a range of apertures.",
+    "revision": "97c42335f5b6ffaaa88e93864226642fec26ed51",
+    "sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a"
+  },
+  "source_digest": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a",
+  "sources": {
+    "README.md": {
+      "sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n  let isUnit := fun (v : Fin 3 → ℝ) => (∑ j : Fin 3, (v j) ^ 2) = 1\n  let axisAngle := fun (m r : Fin 3 → ℝ) =>\n    Real.arccos (abs (∑ j : Fin 3, m j * r j))\n  let hasAperture := fun (n : ℕ) (r : Fin n → Fin 3 → ℝ) (θ : ℝ) =>\n    ∃ m : Fin 3 → ℝ, isUnit m ∧\n      (∀ y : Fin n, axisAngle m (r y) ≤ θ / 2) ∧\n      (∀ u : Fin 3 → ℝ, isUnit u → ∃ y : Fin n, θ / 2 ≤ axisAngle u (r y))\n  let pauliCombination := fun (r : Fin 3 → ℝ) =>\n    (!![(r 2 : ℂ), (r 0 : ℂ) - (r 1 : ℂ) * Complex.I;\n        (r 0 : ℂ) + (r 1 : ℂ) * Complex.I, -(r 2 : ℂ)] : QubitMatrix)\n  let lossyEffect := fun (η : ℝ) (r : Fin 3 → ℝ) (b : Option Bool) =>\n    match b with\n    | none => (1 - η) • (1 : QubitMatrix)\n    | some sign =>\n      (η / 2) • ((1 : QubitMatrix) +\n        (if sign = true then pauliCombination r else -pauliCombination r))\n  let jointlyMeasurable := fun (n : ℕ) (r : Fin n → Fin 3 → ℝ) (η : ℝ) =>\n    ∃ (E : (Fin n → Bool) → Option Bool → Fin n → QubitMatrix)\n      (W : (Fin n → Bool) → QubitMatrix),\n      let starPart := fun (β : Fin n → Bool) (y : Fin n) => W β - E β none y\n      (∀ β b y, (E β b y).PosSemidef) ∧\n      (∀ y, (∑ β : Fin n → Bool, ∑ b : Option Bool, E β b y) = 1) ∧\n      (∀ β y, (∑ b : Option Bool, E β b y) = W β) ∧\n      (∀ b y, (∑ β : Fin n → Bool, E β b y) = lossyEffect η (r y) b) ∧\n      (∀ β y, (starPart β y).PosSemidef) ∧\n      (∀ β y (s : Bool),\n        E β (some s) y = if s = β y then starPart β y else 0)\n  ∀ θ : ℝ, 0 ≤ θ → θ < Real.pi →\n    ∀ η : ℝ, 1 / (1 + Real.sin (θ / 2)) < η → η ≤ 1 →\n      ∃ (n : ℕ) (r : Fin n → Fin 3 → ℝ), 0 < n ∧\n        (∀ y, isUnit (r y)) ∧ hasAperture n r θ ∧ ¬ jointlyMeasurable n r η\n",
+    "state": "preparing",
+    "target_digest": "e83f22c41bb6d73d8e88280be250fcb3760cc4534d405a43783cf256b47a5d24"
+  },
+  "target_id": "proposition"
+}

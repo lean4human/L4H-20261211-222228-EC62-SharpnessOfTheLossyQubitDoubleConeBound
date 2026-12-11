@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At aperture zero the threshold equals one, leaving no efficiency above the bound. At positive aperture efficiency one is included. Aperture pi is a limiting value for finite families.",
+      "clause": "uniform-sharpness",
+      "conclusion": "Some nonempty finite family has exactly the specified minimum aperture and fails generalized joint measurability under the all-settings conclusive constraint.",
+      "definitions": "The threshold is the reciprocal of one plus the sine of the half-aperture. The family aperture is minimized over unit cone axes.",
+      "dependencies": "Equation Twenty supplies the sufficient bound. Equation Twenty-One supplies the aperture. Definition Two supplies the feasibility predicate that the target negates.",
+      "hypotheses": "Apertures are nonnegative and strictly below pi. Efficiencies strictly exceed the threshold and are at most one. The positive threshold implies physical nonnegativity.",
+      "nonvacuity": "For every positive admissible aperture the sine of its half is positive, so efficiency one is eligible and the conclusion requires an actual incompatible family.",
+      "quantifiers": "For every aperture and every common efficiency in the stipulated range, the target requires a witness family that may depend on both choices.",
+      "scope_and_credit": "Lobo, Balanzó-Juandó and Pironio ask the question in the final paragraph of case c. They prove sufficiency and report numerical evidence for tightness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single setting has zero aperture. Repeated or antipodally repeated axes can share one setting after relabeling the conclusive signs for antipodes.",
+      "clause": "finite-unit-axes",
+      "conclusion": "The first two witness conditions provide a nonempty finite family of unit Bloch vectors for the lossy projective model.",
+      "definitions": "The unit sphere consists of real triples whose sum of squares is one. Each triple represents the axis joining it to its antipode.",
+      "dependencies": "The unit-vector condition uses a three-term sum of squares. The corresponding unoriented axis angle uses the absolute dot product.",
+      "hypotheses": "A positive cardinality ensures that the family maximum is taken over at least one setting. The real aperture and efficiency are fixed before choosing the family.",
+      "nonvacuity": "A coordinate unit vector gives an example of the one-setting domain. Two orthogonal unit vectors realize a finite family of positive aperture.",
+      "quantifiers": "After fixation of aperture and efficiency, the existential natural number gives the size of the finite family. The norm restriction applies to every member.",
+      "scope_and_credit": "Equation Eighteen supplies the finite setting range and the unit Bloch vectors. Figure Two and the text following Equation Twenty-One identify the antipodal axes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Compactness gives attainment. A cone axis outside the finitely many orthogonal great circles has each angle strictly below a right angle.",
+      "clause": "minimum-aperture",
+      "conclusion": "The witnessing axis has maximum angle equal to half the supplied aperture. Every other unit axis has maximum angle at least that large.",
+      "definitions": "Each angle is the arccosine of the absolute dot product. The paired comparisons express the attained minimum of the finite maximum.",
+      "dependencies": "The absolute dot product accounts for unoriented axes. Continuity and compactness apply on the sphere, and the nonempty finite family has an attained maximum.",
+      "hypotheses": "The family is finite, nonempty and consists of unit vectors. The upper-bound witness and every axis considered in the lower bound are unit vectors.",
+      "nonvacuity": "Sufficiently dense finite sets attain apertures approaching pi. A continuous path from a common axis to one such family realizes the intervening aperture values.",
+      "quantifiers": "Some unit cone axis bounds all setting angles by the prescribed half-aperture. For each unit trial axis some setting has angle at least that half-aperture.",
+      "scope_and_credit": "Equation Twenty-One and Figure Two define the full aperture as twice the optimized half-aperture. Equation Twenty-Two gives the two-setting specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full efficiency the no-click effect vanishes. At zero efficiency the conclusive effects vanish and the full identity is the no-click effect.",
+      "clause": "lossy-pauli-effects",
+      "conclusion": "Each conclusive effect is its rank-one projector scaled by efficiency. The no-click effect is the identity scaled by the complementary probability.",
+      "definitions": "The Pauli combination uses the third coordinate on the diagonal and the first two coordinates in conjugate off-diagonal entries. The Boolean chooses its sign.",
+      "dependencies": "The target uses complex two-by-two matrices, their identity and real scalar multiplication for the projector and loss terms.",
+      "hypotheses": "A real unit Bloch vector defines two projectors. The common efficiency lies in the unit interval, giving nonnegative weights for detection and loss.",
+      "nonvacuity": "At any interior efficiency both conclusive effects have nonzero weight, and the no-click effect is positive definite.",
+      "quantifiers": "The effects are defined for each setting, with one common efficiency and one effect for each of the two conclusive signs and the no-click outcome.",
+      "scope_and_credit": "Equation Thirteen specifies the loss model. Equations Eighteen and Nineteen give the Bloch observables and their conclusive projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one setting there are two guess tuples and three actual outcomes. A particular tuple or outcome can carry zero effect.",
+      "clause": "deterministic-tuples",
+      "conclusion": "Each complete guess, actual outcome and setting indexes a positive semidefinite complex two-by-two parent effect.",
+      "definitions": "Boolean functions on the finite setting type encode complete guesses. Optional Booleans distinguish the two actual conclusive signs and the no-click value.",
+      "dependencies": "Definition Two uses deterministic tuples. The paper proves equivalence with the more general parent-measurement definition in Appendix B.",
+      "hypotheses": "Case c makes both signs the guessed subset at every setting, so a complete guess chooses one of two signs for each setting.",
+      "nonvacuity": "The finite tuple domain includes the constant positive and constant negative guesses, both available for any positive setting count.",
+      "quantifiers": "The existential arrays range over complete sign tuples and all settings and outcomes where required. Positivity is imposed on every parent-effect entry.",
+      "scope_and_credit": "The tuple convention specializes the original authors’ Definition Two to the all-settings conclusive outcomes of case c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full efficiency the no-click outcome marginal is zero. Positivity forces every parent contribution to this zero marginal to vanish.",
+      "clause": "povm-and-marginals",
+      "conclusion": "Summing the effects over outcomes gives the common tuple marginal. Summing over guesses gives the specified effect at each outcome and setting.",
+      "definitions": "The guess marginal is one matrix per tuple shared across settings. The outcome marginal is the prescribed lossy effect at each setting.",
+      "dependencies": "All sums are over finite types of tuples and optional outcomes. The common marginal is positive by summation of positive effects.",
+      "hypotheses": "Parent effects are positive semidefinite and their double sum is the identity for each setting. The outcome sums include no-click.",
+      "nonvacuity": "At one setting assign each conclusive effect to its matching tuple and assign the no-click effect to one tuple. This realizes both marginals and normalization.",
+      "quantifiers": "Positivity holds for all tuples, outcomes and settings. Total normalization is per setting. Each marginal equality is universal in its remaining indices.",
+      "scope_and_credit": "The POVM normalization and the two marginal requirements are those of Definition Two and Equations Nine and Ten on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the starred matrix vanishes, both conclusive effects vanish. At full efficiency the no-click parent contribution vanishes.",
+      "clause": "starred-remainder",
+      "conclusion": "Both signed parent effects obey the deterministic support condition, and the remaining starred matrix is required to be positive semidefinite.",
+      "definitions": "The starred matrix is the common tuple marginal minus the no-click effect. The sign matching the tuple component takes this matrix and the other takes zero.",
+      "dependencies": "The printed overbar marks the complement. The total tuple marginal identity shows that the remainder equals the sum of the conclusive contributions.",
+      "hypotheses": "Both conclusive signs lie in the guessed set. Its complement consists of just the no-click outcome at every setting.",
+      "nonvacuity": "A matching conclusive effect can carry a nonzero projector weight for a single setting at positive efficiency, so the condition governs actual operator entries.",
+      "quantifiers": "For each complete guess and setting the starred operator is positive, and the deterministic equality applies to both conclusive signs.",
+      "scope_and_credit": "This specializes Equation Eleven and the starred-operator formula in the original Definition Two to case c.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "602d6a3b339712c1843cbe62bf064a1c7a77fb2a28a8c1ad0c1413a9074531ef",
+  "repository": "lean4human/L4H-20261211-222228-EC62-SharpnessOfTheLossyQubitDoubleConeBound",
+  "reviewer_operation": "site-review-EQ8Kob60Iw31a5fsvK0UdatmjeXnkC44mxMbOF8V5BU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper gives the sufficient inequality in case c and explicitly asks whether it is sharp at every angle. The target expresses the sharpness direction by a finite witness with the exact aperture at each efficiency above the bound. The clauses cover parameter order, finite unit axes, aperture optimization, the loss model, outcome indexing, parent marginals and the complementary starred effect. Page seven bounds the apertures of finite families strictly below pi. The neighboring first-setting-only claims and the numerical examples have distinct mathematical scopes.",
+  "source_digest": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a",
+  "target_id": "proposition"
+}
