@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222228-EC62-SharpnessOfTheLossyQubitDoubleConeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the bound $b(\\theta)=1/(1+\\sin(\\theta/2))$ sharp uniformly over finite families in the following sense? For every aperture $0\\le \\theta<\\pi$ and every efficiency $b(\\theta)<\\eta\\le 1$, does there exist a nonempty finite family of unit Bloch vectors whose measurement axes have minimum double-cone aperture exactly $\\theta$ and whose lossy measurements at common efficiency $\\eta$ fail to be $G$-jointly measurable when $G_y=\\{+,-\\}$ for every setting $y$?",
+          "title": "Sharpness of the double-cone efficiency bound for lossy qubits",
+          "value": "Determines whether the sufficient detection-efficiency bound is the best uniform guarantee for finite families of lossy qubit measurements at every attainable aperture when the conclusive outcomes are constrained at every setting."
+        },
+        "zh": {
+          "statement": "界 $b(\\theta)=1/(1+\\sin(\\theta/2))$ 对有限测量族是否具有如下意义下的一致锐利性？对每个孔径 $0\\le \\theta<\\pi$ 和每个探测效率 $b(\\theta)<\\eta\\le 1$，是否存在由单位布洛赫向量组成的非空有限族，其测量轴的最小双锥孔径恰为 $\\theta$，且在共同探测效率 $\\eta$ 下，当每个测量设置 $y$ 都取 $G_y=\\{+,-\\}$ 时，相应的有损测量族不满足 $G$-联合可测性？",
+          "title": "有损量子比特测量的双锥探测效率界的锐利性",
+          "value": "判定在每个测量设置都约束确证结果时，论文给出的充分探测效率界是否为每个可实现孔径下有损量子比特测量有限族的最优一致保证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edwin Peter Lobo",
+          "Maria Balanzó-Juandó",
+          "Stefano Pironio"
+        ],
+        "locator": "Section Four, subsection B, case c, pages seven and eight, Equations Twenty and Twenty-One and the final paragraph of case c.",
+        "path": "README.md",
+        "prior_credit": "Edwin Peter Lobo, Maria Balanzó-Juandó and Stefano Pironio proved sufficiency of the efficiency bound and asked whether it is sharp at every aperture. They reported numerical evidence for finite families over a range of apertures.",
+        "revision": "97c42335f5b6ffaaa88e93864226642fec26ed51",
+        "sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a"
+      },
+      "state": "preparing",
+      "target_digest": "e83f22c41bb6d73d8e88280be250fcb3760cc4534d405a43783cf256b47a5d24"
+    }
+  }
 }
