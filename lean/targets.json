@@ -24,6 +24,30 @@
           "value": "判定在每个测量设置都约束确证结果时，论文给出的充分探测效率界是否为每个可实现孔径下有损量子比特测量有限族的最优一致保证。"
         }
       },
+      "review": {
+        "boundary_cases": "At aperture zero the strict efficiency condition has no instances. Every positive attainable aperture permits efficiency one. The limiting aperture pi can be approached by finite families.",
+        "correspondence": {
+          "conclusion": "For each admissible pair of aperture and efficiency, some finite family of that exact aperture fails the deterministic parent feasibility conditions. This gives the sharpness direction for the uniform bound at fixed aperture.",
+          "correspondence": "The universal parameters precede the finite witness. The aperture comparison is an attained minimum of a finite maximum. Negated existence of the parent gives the required failure of generalized joint measurability.",
+          "definitions": "The target combines the minimum double-cone aperture of Equation Twenty-One, the lossy qubit effects of Equations Thirteen, Eighteen and Nineteen, and the deterministic parent operators of Definition Two.",
+          "hypotheses": "The aperture ranges over attained values for nonempty finite families of unit axes. The common efficiency lies above the sufficient bound and is at most full detection. Both conclusive outcomes are constrained at every setting.",
+          "reviewer": "site-review-EQ8Kob60Iw31a5fsvK0UdatmjeXnkC44mxMbOF8V5BU",
+          "scope": "The claim concerns the all-settings conclusive-outcome case and the optimized cone axis. The authors prove sufficiency and report numerical evidence in that case. The first-setting-only bounds in case d have separate statements.",
+          "source_statement": "Case c of Section Four, subsection B, gives the sufficient bound in Equation Twenty and asks explicitly in its closing paragraph whether the bound is tight for all apertures."
+        },
+        "dependencies": "The target imports Mathlib for real trigonometry, finite sums and positive semidefinite matrices. The mathematical interpretation comes from Definition Two and Equations Thirteen and Eighteen through Twenty-One in the fixed source.",
+        "domains": "Aperture and efficiency are real. The family has positive finite size and unit vectors in three-dimensional real space. Parent effects are complex two-by-two matrices indexed by finite sets of guesses, outcomes and settings.",
+        "evidence": {
+          "audit_sha256": "89721153bb6ed9ed2c09716089cb293189d2d03f0876880f4fd8c6f1865da8f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "602d6a3b339712c1843cbe62bf064a1c7a77fb2a28a8c1ad0c1413a9074531ef"
+        },
+        "nonvacuity": "Every aperture strictly between zero and pi is attainable by continuity of the aperture along a path from a common axis to a sufficiently dense finite family. At those apertures the efficiency interval above the bound is nonempty.",
+        "preparer": "site-publication-97c42335f5b6ffaaa88e93864226642fec26ed51",
+        "reviewer": "site-review-EQ8Kob60Iw31a5fsvK0UdatmjeXnkC44mxMbOF8V5BU",
+        "source_sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a",
+        "target_digest": "e83f22c41bb6d73d8e88280be250fcb3760cc4534d405a43783cf256b47a5d24"
+      },
       "source": {
         "authors": [
           "Edwin Peter Lobo",
@@ -36,7 +60,7 @@
         "revision": "97c42335f5b6ffaaa88e93864226642fec26ed51",
         "sha256": "f67783358fe3759a350e0edae594f73989882b684e73f96c78345df71a42b01a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e83f22c41bb6d73d8e88280be250fcb3760cc4534d405a43783cf256b47a5d24"
     }
   }
